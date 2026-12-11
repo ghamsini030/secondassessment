@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    tools {
+        jdk 'JDK 25'
+        maven 'Maven-3.9.11'
+    }
+
     stages {
 
         stage('Build') {
@@ -17,10 +22,21 @@ pipeline {
             }
         }
 
-        stage('Build Success') {
+        stage('SonarQube Analysis') {
             steps {
-                echo 'Calculator Pipeline Completed Successfully!'
+                withSonarQubeEnv('SonarQube') {
+                    bat 'mvn sonar:sonar -Dsonar.projectKey=secondassessment'
+                }
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Calculator Pipeline Completed Successfully!'
+        }
+        failure {
+            echo 'Pipeline Failed!'
         }
     }
 }
