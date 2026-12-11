@@ -25,7 +25,7 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
-                    bat 'mvn sonar:sonar -Dsonar.projectKey=secondassessment'
+                    bat 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar -Dsonar.projectKey=secondassessment'
                 }
             }
         }
@@ -35,6 +35,7 @@ pipeline {
         success {
             echo 'Calculator Pipeline Completed Successfully!'
         }
+
         failure {
             echo 'Pipeline Failed!'
         }
